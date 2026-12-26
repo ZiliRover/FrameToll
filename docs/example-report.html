@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>FrameToll / Xbox 360 renderer report</title>
+<style>
+:root{color-scheme:dark;--green:#c1fc5c;--rule:#344843;--sub:#b0c2b7}
+*{box-sizing:border-box}body{background:#0a1616;color:#f5f5e9;margin:0;
+font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1140px,91%);margin:4rem auto}header,section{border-top:1px solid var(--rule);padding:1.5rem 0}
+header{border-top:4px solid var(--green)}
+h1{font-size:clamp(3rem,8vw,6rem);line-height:1;margin:.6rem 0;letter-spacing:-.07em}
+h2{font-size:1.65rem;margin:.35rem 0 1rem;letter-spacing:-.04em}
+small,th{font:600 12px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+small,strong,summary{color:var(--green)}p{color:var(--sub);max-width:76ch}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}
+th,td{padding:.7rem .6rem;text-align:right;border-bottom:1px solid var(--rule)}
+th{color:var(--sub)}td:first-child,th:first-child{text-align:left;padding-left:0}
+tbody tr:hover{background:#172e28}summary{cursor:pointer;padding:1rem 0}
+.strip{display:flex;gap:1rem;flex-wrap:wrap;padding:1rem 0}.strip div{flex:1;min-width:135px}
+b{display:block;font-size:clamp(1.4rem,3vw,2.1rem);letter-spacing:-.045em}
+.bar{width:100%;height:13px;background:#1c322f;margin:.3rem 0 .95rem}
+.bar i{display:block;height:100%;background:var(--green)}
+li{padding:.3rem;overflow-wrap:anywhere}a{color:inherit}h3{overflow-wrap:anywhere}
+</style><main><header><small>Xbox 360 → PC &nbsp; / &nbsp; Render diagnostics</small><h1>FrameToll</h1>
+<p>Synthetic example · 360 frames · 3 verified windows</p>
+<div class="strip">
+<div><small>Upload</small><b>16 KiB</b></div>
+<div><small>Import</small><b>640 KiB</b></div>
+<div><small>Return</small><b>128 KiB</b></div>
+<div><small>Peak CPU wait</small><b>1.9 ms</b></div>
+</div></header>
+<section><h2>Review signals</h2><ul><li>Traverse / import rose from 2184.53 to 4369.07 B/frame</li></ul></section>
+<section><small>01 / Memory mirror</small><h2>Imports by phase</h2>
+Idle &nbsp; <strong>0 KiB</strong><div class="bar" aria-hidden="true"><i style="width:0.0000%"></i></div>
+Traverse &nbsp; <strong>512 KiB</strong><div class="bar" aria-hidden="true"><i style="width:100.0000%"></i></div>
+Effects &nbsp; <strong>128 KiB</strong><div class="bar" aria-hidden="true"><i style="width:25.0000%"></i></div>
+<div class="scroll"><table><thead><tr><th>Phase</th><th>Frames</th><th>Upload KiB</th><th>Import KiB</th><th>Import B/frame</th><th>Return KiB</th><th>Index KiB</th></tr></thead><tbody><tr><td>Idle</td><td>120</td><td>0</td><td>0</td><td>0.00</td><td>0</td><td>0</td></tr><tr><td>Traverse</td><td>120</td><td>0</td><td>512</td><td>4,369.07</td><td>32</td><td>32</td></tr><tr><td>Effects</td><td>120</td><td>16</td><td>128</td><td>1,092.27</td><td>96</td><td>0</td></tr></tbody></table></div>
+<p>Index writebacks are included in returns. An unmarked window has no explicit phase.</p></section>
+<section><small>02 / Attribution</small><h2>Where the bytes moved</h2>
+<h3>Traverse</h3>
+<div class="scroll"><table><thead><tr><th>Caller → copy site</th><th>Direction</th><th>Reason</th><th>Line</th><th>Calls</th><th>Total KiB</th><th>Largest KiB</th></tr></thead><tbody><tr><td>Draw → PrepareVertices → FillRegion</td><td>import</td><td>gpu-written</td><td>42</td><td>7</td><td>448</td><td>64</td></tr><tr><td>Draw → PrepareIndices</td><td>import</td><td>index</td><td>55</td><td>1</td><td>64</td><td>64</td></tr><tr><td>Draw → PrepareIndices</td><td>return</td><td>index-part</td><td>71</td><td>1</td><td>32</td><td>32</td></tr></tbody></table></div>
+<h3>Effects</h3>
+<div class="scroll"><table><thead><tr><th>Caller → copy site</th><th>Direction</th><th>Reason</th><th>Line</th><th>Calls</th><th>Total KiB</th><th>Largest KiB</th></tr></thead><tbody><tr><td>Effects</td><td>import</td><td>texture</td><td>82</td><td>1</td><td>128</td><td>128</td></tr><tr><td>Effects</td><td>return</td><td>resolve</td><td>83</td><td>1</td><td>96</td><td>96</td></tr><tr><td>Effects</td><td>upload</td><td>upload</td><td>81</td><td>1</td><td>16</td><td>16</td></tr></tbody></table></div>
+</section><section><small>03 / Compatibility</small><h2>EDRAM, PM4 and CPU waits</h2>
+<div class="scroll"><table><thead><tr><th>Phase</th><th>EDRAM resolves</th><th>PM4 packets</th><th>Wait sum, ms</th><th>Peak wait, ms</th></tr></thead><tbody><tr><td>Idle</td><td>0</td><td>0</td><td>0.0</td><td>0.0</td></tr><tr><td>Traverse</td><td>2</td><td>24</td><td>1.9</td><td>1.9</td></tr><tr><td>Effects</td><td>5</td><td>12</td><td>0.24</td><td>0.24</td></tr></tbody></table></div>
+</section><section><small>04 / Graphics pipeline</small><h2>PSO creation</h2>
+<p>1 reported calls · 0 failed. The longest 20 CPU calls appear below. Worker time can overlap rendering.</p>
+<div class="scroll"><table><thead><tr><th>Phase</th><th>CPU ms</th><th>Vertex ID</th><th>Pixel ID</th><th>Variant</th><th>Format</th><th>Failed</th><th>Log line</th></tr></thead><tbody><tr><td>Traverse</td><td>14.2</td><td>00AB</td><td>00CD</td><td>0002</td><td>DXBC</td><td>0</td><td>10</td></tr></tbody></table></div>
+</section><footer>FrameToll · Local report · Values describe instrumented events only</footer></main></html>

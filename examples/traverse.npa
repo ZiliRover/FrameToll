@@ -1,0 +1,30 @@
+# FrameToll synthetic example
+NPA1 phase Idle
+NPA1 window 120 120 0
+NPA1 wait 0 0 0 0 0
+NPA1 wait 1 0 0 0 0
+NPA1 check 0 0 0 0
+NPA1 pm4 0
+NPA1 surfaces 120 120 120 0 0 0 0 0
+NPA1 phase Traverse
+NPA1 pso 14200 00AB 00CD 0 0002 DXBC
+NPA1 phase Traverse
+NPA1 window 240 120 3
+NPA1 copy in gpu-written FillRegion<PrepareVertices<Draw 42 7 458752 121 127 65536 0
+NPA1 copy in index PrepareIndices<Draw 55 1 65536 128 128 65536 0
+NPA1 copy out index-part PrepareIndices<Draw 71 1 32768 129 129 32768 0
+NPA1 wait 0 0 0 0 0
+NPA1 wait 1 1 1900 1900 128
+NPA1 check 0 524288 32768 32768
+NPA1 pm4 24
+NPA1 surfaces 120 120 118 2 0 0 0 0
+NPA1 phase Effects
+NPA1 window 360 120 3
+NPA1 copy cpu upload Effects 81 1 16384 250 250 16384 0
+NPA1 copy in texture Effects 82 1 131072 251 251 131072 0
+NPA1 copy out resolve Effects 83 1 98304 252 252 98304 0
+NPA1 wait 0 1 240 240 253
+NPA1 wait 1 0 0 0 0
+NPA1 check 16384 131072 98304 0
+NPA1 pm4 12
+NPA1 surfaces 120 120 115 5 0 0 0 0

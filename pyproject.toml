@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "frametoll"
+version = "0.1.0"
+description = "Account for memory traffic in Xbox 360 to PC renderer ports."
+requires-python = ">=3.10"
+readme = "README.md"
+license = "MIT"
+authors = [{name = "ZiliRover"}]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/ZiliRover/FrameToll"
+Issues = "https://github.com/ZiliRover/FrameToll/issues"
+
+[project.scripts]
+frametoll = "frametoll.__main__:main"
+
+[tool.setuptools]
+packages = ["frametoll"]
