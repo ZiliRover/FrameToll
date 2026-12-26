@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "frametoll"
-version = "0.2.0"
+version = "0.3.0"
 description = "Account for memory traffic in Xbox 360 to PC renderer ports."
 requires-python = ">=3.10"
 readme = "README.md"
@@ -20,4 +20,8 @@ Issues = "https://github.com/ZiliRover/FrameToll/issues"
 frametoll = "frametoll.__main__:main"
 
 [tool.setuptools]
-packages = ["frametoll"]
+packages = ["frametoll", "frametoll.include"]
+package-dir = {"frametoll.include" = "include"}
+
+[tool.setuptools.package-data]
+"frametoll.include" = ["*.hpp"]

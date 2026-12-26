@@ -1,9 +1,9 @@
 # Check an Xbox 360 port without rebuilding
 
-Open a terminal in the port checkout. If [uv](https://docs.astral.sh/uv/) is available, this downloads a pinned release and runs it in an isolated environment.
+For automatic instrumentation on Windows, see [ReXGlue D3D12 capture](rexglue.md). For a read-only check, open a terminal in the port checkout. If [uv](https://docs.astral.sh/uv/) is available, this downloads a pinned release and runs it in an isolated environment.
 
 ```sh
-uvx https://github.com/ZiliRover/FrameToll/releases/download/v0.2.0/frametoll-0.2.0-py3-none-any.whl
+uvx https://github.com/ZiliRover/FrameToll/releases/download/v0.3.0/frametoll-0.3.0-py3-none-any.whl
 ```
 
 With the wheel installed, the equivalent command is `frametoll`. From the FrameToll source checkout use `python -m frametoll check path/to/port`. The interpreter must be Python 3.10 or newer. The analyzer works offline once available.

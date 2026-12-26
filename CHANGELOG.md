@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- Add automatic NPA1 instrumentation for the official Windows x64 ReXGlue 0.16.0 D3D12 driver.
+- Build and cache a pinned SDK module, stage the runtime separately and validate each closed frame.
+- Attribute uploads, scratch index copies and queued readbacks. Reconcile bytes at the deferred command encoder.
+- Rank individual frames and report queue waits, PM4, EDRAM and pipeline creation.
+
 ## 0.2.0
 
 - Run FrameToll from a project directory to get a local HTML report and JSON without modifying the renderer.

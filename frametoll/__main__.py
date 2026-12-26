@@ -2,10 +2,12 @@
 import argparse
 import json
 import math
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
+from . import rex_run
 from .check import check
 from .overview import overview
 from .reader import read_trace
@@ -33,9 +35,16 @@ def main(argv=None):
     source = quick.add_mutually_exclusive_group()
     source.add_argument("--log", type=Path, help="inspect one explicit capture instead of auto-discovery")
     source.add_argument("--run", nargs=argparse.REMAINDER, help="launch your build and inspect fresh output")
+    rex_run.configure(commands.add_parser("rexglue", help="build and run a ReXGlue 0.16 D3D12 probe"))
     argv = sys.argv[1:] if argv is None else argv
+    child = []
+    if argv and argv[0] == "rexglue" and "--" in argv:
+        split = argv.index("--")
+        argv, child = argv[:split], argv[split+1:]
     args = parser.parse_args(argv or ["check"])
     try:
+        if args.command == "rexglue":
+            return rex_run.run(args, child)
         if args.command == "check":
             print("Checking", args.root.resolve(), flush=True)
             data = check(args.root, args.log, args.run)
@@ -90,7 +99,7 @@ def main(argv=None):
                     stream.write(contents+"\n")
                 print("Saved", path.resolve().as_uri() if path.suffix == ".html" else path)
         return status
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         print("FrameToll:",exc,file=sys.stderr)
         return 1
 

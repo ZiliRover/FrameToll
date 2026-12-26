@@ -9,14 +9,29 @@
   <a href="README.ru.md"><img src="https://img.shields.io/badge/README-Русский-8cd9cf?labelColor=142523" alt="Читать по-русски"></a>
 </p>
 
-<p align="center"><a href="#check-your-port-in-one-command">Quick start</a> · <a href="docs/integration.md">Connect a renderer</a> · <a href="docs/format.md">NPA1 format</a> · <a href="https://github.com/ZiliRover/FrameToll/releases/latest/download/example-report.html">Download sample report</a></p>
+<p align="center"><a href="#record-npa1-automatically-with-rexglue">ReXGlue</a> · <a href="#check-your-port-in-one-command">Quick start</a> · <a href="docs/integration.md">Connect a renderer</a> · <a href="docs/format.md">NPA1 format</a> · <a href="https://github.com/ZiliRover/FrameToll/releases/latest/download/example-report.html">Download sample report</a></p>
+
+## Record NPA1 automatically with ReXGlue
+
+For **official ReXGlue 0.16.0 on Windows x64 with D3D12**, open a Visual Studio developer terminal and supply your port's executable.
+
+```powershell
+uvx https://github.com/ZiliRover/FrameToll/releases/download/v0.3.0/frametoll-0.3.0-py3-none-any.whl rexglue .\build\Port.exe
+```
+
+FrameToll fetches the pinned SDK, instruments a private copy and builds a cached D3D12 module. It launches a temporary copy of the runtime. Exit the port normally and open **index.html** for caller paths, the busiest frames, CPU waits, PM4 packets, EDRAM resolves and PSO creation. The same folder contains **capture.npa** and **report.json**.
+
+- First build requires uv, Git, CMake 3.25+, Ninja, Clang 22+, Windows SDK with fxc and Visual Studio C++ tools. Keep `rexgpu-xenos-d3d12.dll` beside the executable.
+- The temporary copy is limited to 4 GiB by default and discarded on exit. Use a test profile. External saves and cloud sync remain accessible to the game.
+
+[Setup, counters and supported builds →](docs/rexglue.md) · [Generic adapter →](docs/integration.md)
 
 ## Check your port in one command
 
 Open a terminal in your Xbox 360 port checkout. With [uv](https://docs.astral.sh/uv/) available, run
 
 ```sh
-uvx https://github.com/ZiliRover/FrameToll/releases/download/v0.2.0/frametoll-0.2.0-py3-none-any.whl
+uvx https://github.com/ZiliRover/FrameToll/releases/download/v0.3.0/frametoll-0.3.0-py3-none-any.whl
 ```
 
 Open the **index.html** link printed in the terminal. FrameToll searches for a recent compatible log and scans C++ sources without editing or rebuilding your renderer. Each run saves a fresh HTML report and **report.json** under `out/frametoll/`.

@@ -4,12 +4,28 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="docs/integration.md">Подключение к движку</a> · <a href="docs/format.md">Формат NPA1</a> · <a href="https://github.com/ZiliRover/FrameToll/releases/latest/download/example-report.html">Скачать пример отчёта</a></p>
 
+## ReXGlue · автоматическая запись NPA1
+
+Для **официального ReXGlue 0.16.0 на Windows x64 с D3D12** откройте терминал разработчика Visual Studio и укажите путь к своему порту.
+
+```powershell
+uvx https://github.com/ZiliRover/FrameToll/releases/download/v0.3.0/frametoll-0.3.0-py3-none-any.whl rexglue .\build\Port.exe
+```
+
+При первом запуске FrameToll скачает исходники SDK, добавит датчики в отдельную копию и соберёт модуль D3D12. Следующие запуски используют кеш. Игра запускается из временной копии папки с EXE. Выйдите из неё обычным способом и откройте ссылку на **index.html**. Рядом будут **capture.npa** и **report.json**.
+
+- В отчёте видны цепочки вызовов, кадры с наибольшим объёмом копирований, ожидания CPU, пакеты PM4, операции EDRAM и время создания PSO.
+- Для первой сборки нужны uv, Git, CMake 3.25+, Ninja, Clang 22+, Windows SDK с fxc и инструменты Visual Studio C++. Рядом с EXE должен лежать `rexgpu-xenos-d3d12.dll`.
+- По умолчанию копируется до 4 ГиБ. Используйте отдельный тестовый профиль. Временная папка удаляется после выхода, а внешние сохранения и облачная синхронизация остаются доступны игре.
+
+[Как работает подключение и что именно измеряется](docs/rexglue.md) · [Общий способ интеграции](docs/integration.md)
+
 ## Отчёт одной командой
 
 Откройте терминал в папке своего порта Xbox 360. Если установлен [uv](https://docs.astral.sh/uv/), выполните команду
 
 ```sh
-uvx https://github.com/ZiliRover/FrameToll/releases/download/v0.2.0/frametoll-0.2.0-py3-none-any.whl
+uvx https://github.com/ZiliRover/FrameToll/releases/download/v0.3.0/frametoll-0.3.0-py3-none-any.whl
 ```
 
 FrameToll найдёт свежий совместимый лог и проверит исходники C++ без правок рендерера. Откройте ссылку на **index.html** в терминале. Рядом лежит **report.json**. Каждый запуск создаёт отдельную папку в `out/frametoll/`.

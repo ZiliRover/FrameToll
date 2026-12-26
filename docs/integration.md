@@ -2,7 +2,7 @@
 
 [Quick start](../README.md) · [Capture format](format.md) · [Example producer](../examples/renderer.cpp)
 
-For a first report without a rebuild, start with [project check](check.md). The steps below add per-caller transfer accounting to a renderer you can rebuild. The public adapter uses only C++17. The log reader needs no emulator, console SDK or game data. It cannot recover unrecorded copies from an arbitrary debug log.
+For stock ReXGlue 0.16.0 D3D12, try the [one-command NPA1 adapter](rexglue.md). For a first report without a rebuild, start with [project check](check.md). The steps below add per-caller transfer accounting to a renderer you can rebuild. The public adapter uses only C++17. The log reader needs no emulator, console SDK or game data. It cannot recover unrecorded copies from an arbitrary debug log.
 
 ## 1. Locate the boundary
 
