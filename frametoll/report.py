@@ -1,4 +1,4 @@
-"""Generate a single offline HTML file. No scripts, CDNs or source paths."""
+"""Generate a single offline HTML file. No scripts or CDNs."""
 from html import escape
 
 
@@ -13,10 +13,7 @@ def kib(value):
     return f"{value / 1024:,.3f}".rstrip("0").rstrip(".")
 
 
-def render(summary, trace, findings, demo=False):
-    total = summary["total"]
-    phases = summary["phases"]
-    page = ['''<!doctype html><html lang="en"><meta charset="utf-8">
+HEADER = '''<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
 <title>FrameToll / Xbox 360 renderer report</title>
@@ -39,7 +36,13 @@ b{display:block;font-size:clamp(1.4rem,3vw,2.1rem);letter-spacing:-.045em}
 .bar{width:100%;height:13px;background:#1c322f;margin:.3rem 0 .95rem}
 .bar i{display:block;height:100%;background:var(--green)}
 li{padding:.3rem;overflow-wrap:anywhere}a{color:inherit}h3{overflow-wrap:anywhere}
-</style><main><header><small>Xbox 360 → PC &nbsp; / &nbsp; Render diagnostics</small><h1>FrameToll</h1>''']
+</style><main><header><small>Xbox 360 → PC &nbsp; / &nbsp; Render diagnostics</small><h1>FrameToll</h1>'''
+
+
+def render(summary, trace, findings, demo=False, *, context=""):
+    total = summary["total"]
+    phases = summary["phases"]
+    page = [HEADER]
     label = "Synthetic example" if demo else "Local capture"
     page.append(f'<p>{label} · {total["frames"]:,} frames · {total["windows"]:,} verified windows</p>')
     page.append('<div class="strip">')
@@ -49,6 +52,8 @@ li{padding:.3rem;overflow-wrap:anywhere}a{color:inherit}h3{overflow-wrap:anywher
                          ("Peak CPU wait",f'{total["max_wait_us"]/1000:g} ms')):
         page.append(f"<div><small>{title}</small><b>{value}</b></div>")
     page.append("</div></header>")
+    if context:
+        page.append(context)
     if findings:
         page.append("<section><h2>Review signals</h2><ul>"+ "".join(
             f"<li>{escape(x)}</li>" for x in findings)+"</ul></section>")

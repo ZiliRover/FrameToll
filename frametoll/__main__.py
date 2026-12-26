@@ -3,8 +3,11 @@ import argparse
 import json
 import math
 import sys
+import tempfile
 from pathlib import Path
 
+from .check import check
+from .overview import overview
 from .reader import read_trace
 from .report import render
 from .scan import scan
@@ -24,9 +27,30 @@ def main(argv=None):
     finder = commands.add_parser("scan", help="list possible C++ instrumentation sites")
     finder.add_argument("source", type=Path)
     finder.add_argument("--json", type=Path, help="new list of relative source locations")
-    args = parser.parse_args(argv)
+    quick = commands.add_parser("check", help="discover renderer logs and source sites automatically")
+    quick.add_argument("root", nargs="?", type=Path, default=Path("."))
+    quick.add_argument("--out", type=Path, help="parent directory for a fresh report folder")
+    source = quick.add_mutually_exclusive_group()
+    source.add_argument("--log", type=Path, help="inspect one explicit capture instead of auto-discovery")
+    source.add_argument("--run", nargs=argparse.REMAINDER, help="launch your build and inspect fresh output")
+    argv = sys.argv[1:] if argv is None else argv
+    args = parser.parse_args(argv or ["check"])
     try:
-        if args.command == "scan":
+        if args.command == "check":
+            print("Checking", args.root.resolve(), flush=True)
+            data = check(args.root, args.log, args.run)
+            target = args.out or args.root / "out" / "frametoll"
+            target.mkdir(parents=True, exist_ok=True)
+            folder = Path(tempfile.mkdtemp(prefix="check-", dir=target)).resolve()
+            outputs = [(folder/"index.html", overview(data)),
+                       (folder/"report.json", json.dumps(data, indent=2))]
+            print(data["mode"], data.get("log", ""), "/", len(data["sites"]), "source candidates")
+            for note in data["notes"][:5]:
+                print("Note:", note)
+            status = int(bool(data["exit_code"] or data.get("summary", {}).get("failed_pipelines")
+                              or data.get("host", {}).get("pipeline_errors") or data["mode"] == "No evidence"
+                              or any(n.startswith("Rejected ") for n in data["notes"])))
+        elif args.command == "scan":
             items = list(scan(args.source))
             for item in items:
                 print("{file}:{line}  {group}  {symbol}".format(**item))
@@ -64,7 +88,7 @@ def main(argv=None):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 with path.open("x", encoding="utf8", newline="\n") as stream:
                     stream.write(contents+"\n")
-                print("Saved",path)
+                print("Saved", path.resolve().as_uri() if path.suffix == ".html" else path)
         return status
     except (OSError, ValueError) as exc:
         print("FrameToll:",exc,file=sys.stderr)

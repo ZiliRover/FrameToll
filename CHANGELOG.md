@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- Run FrameToll from a project directory to get a local HTML report and JSON without modifying the renderer.
+- Discover existing NPA1 captures and selected renderer log counters automatically. Keep source-only results separate.
+- Launch a developer-specified build with `check --run` and look for fresh log output or console events.
+- Include Vulkan copy, fence and pipeline sites alongside D3D12 and Xbox 360 compatibility paths.
+
 ## 0.1.0
 
 First public release for Xbox 360 renderer port developers.

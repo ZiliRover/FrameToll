@@ -136,7 +136,7 @@ def parse(lines):
                 windows.append(current)
                 current = None
             else:
-                raise ValueError(f"unknown event {event}")
+                raise ValueError("unknown NPA1 event")
         except ValueError as exc:
             raise ValueError(f"line {number}: {exc}") from exc
 
