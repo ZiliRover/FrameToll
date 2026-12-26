@@ -1,0 +1,11 @@
+# Changelog
+
+## 0.1.0
+
+First public release for Xbox 360 renderer port developers.
+
+- Record scoped memory transfers and fence waits with a C++17 header.
+- Validate NPA1 logs against independent byte counts and inspect EDRAM, PM4 and graphics pipeline events.
+- Compare repeated routes in bytes per frame, with an optional strict exit code for CI.
+- Find likely C++ instrumentation sites and export offline HTML and JSON reports.
+- Reproduce the walkthrough with the included synthetic renderer, baseline and candidate traces.
